@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Details</title>
+</head>
+<body>
+
+<h1>Product Details</h1>
+<div id="details"></div>
+
+<script>
+let params = new URLSearchParams(window.location.search);
+let id = params.get("id");
+
+let products = [
+  {id:1, name:"Phone", price:10000, desc:"Good phone"},
+  {id:2, name:"Laptop", price:50000, desc:"Powerful laptop"}
+];
+
+let product = products.find(p => p.id == id);
+
+document.getElementById("details").innerHTML = `
+  <h2>${product.name}</h2>
+  <p>${product.desc}</p>
+  <p>₹${product.price}</p>
+`;
+</script>
+
+</body>
+</html>
